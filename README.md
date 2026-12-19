@@ -36,7 +36,7 @@ The clock period is 800 ps, set by `lw`. From this we compute four measures for 
 
 ## Results
 
-17 of the 18 AI programs passed. The only failure is AI 1 on matrix multiplication, which did not assemble.
+17 of the 18 AI programs passed (94%). The only failure is AI 1 on matrix multiplication, which did not assemble.
 
 Across the passing programs, the AI versions took about 1.7 times as long as the references on average, and none matched or beat a reference.
 
@@ -44,8 +44,8 @@ Across the passing programs, the AI versions took about 1.7 times as long as the
 |---|---|---|---|
 | Sorting | 1.65× | 27.1% | 27.8% |
 | Matrix multiplication | 1.74× | 24.4% | 26.1% |
-| String processing | 1.74× | 24.6% | 30.0% |
-| Recursive Fibonacci | 1.81× | 26.0% | 27.8% |
+| String processing | 1.74× | 24.3% | 30.1% |
+| Recursive Fibonacci | 1.81× | 26.0% | 27.9% |
 | Linked-list traversal | 1.28× | 23.1% | 27.2% |
 | Checksum | 2.05× | 24.1% | 28.3% |
 
