@@ -10,7 +10,7 @@ AI models are usually judged on whether their code works, not on how efficiently
 ## Study design
 
 - **Programs:** sorting, matrix multiplication, string processing, recursive Fibonacci, linked-list traversal and checksum.
-- **Versions of each program:** one human-written reference, optimized for instruction count, and one version from each of three AI models.
+- **Versions of each program:** one optimized reference, tuned for instruction count, and one version from each of three AI models.
 - **AI models:** Gemini (AI 1), Claude (AI 2) and ChatGPT (AI 3). Each model got the same prompt template for each program, once, in a fresh chat, with no extra guidance or follow-up (except for standardizing variables such as array length). The template asks for QtSPIM-compatible code and gives no hints about registers or technique. Tested on 15/12/2026.
 - **Program constraints:** sorting is limited to bubble sort; the other programs use fixed small inputs (matrix size, input string, Fibonacci index, list contents and array size) listed in the report's Program Constraints section.
 - **Correctness:** every program is run in QtSPIM. It passes if it assembles, runs without an exception and produces the correct result. Failures are recorded with a reason.
@@ -79,7 +79,7 @@ The full tables, instruction-mix shares and per-program analysis are in the [rep
     └── ORG_PROJECT_report.pdf            # the paper
 ```
 
-In each program folder, `reference_code.asm` is the human-written version and the other three files are the AI versions (Gemini, Claude, ChatGPT).
+In each program folder, `reference_code.asm` is the optimized reference version and the other three files are the AI versions (Gemini, Claude, ChatGPT).
 
 ## Reproducing the results
 
