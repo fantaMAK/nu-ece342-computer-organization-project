@@ -11,13 +11,14 @@ AI models are usually judged on whether their code works, not on how efficiently
 
 - **Programs (6):** sorting, matrix multiplication, string processing, recursive Fibonacci, linked-list traversal, checksum.
 - **Versions per program (4):** one human-written, optimized **reference** and three AI versions, for 24 programs in total.
-- **AI models:** Gemini (AI 1), Claude (AI 2), ChatGPT (AI 3). Each model got the same prompt template for each program, once, in a fresh chat, with no follow-up. This gives 18 AI programs. Tested on 15/12/2026.
+- **AI models:** Gemini (AI 1), Claude (AI 2), ChatGPT (AI 3). Each model got the same prompt template for each program, once, in a fresh chat, with no extra guidance or follow-up (except for standardizing variables such as array length). The template asks for QtSPIM-compatible code and gives no hints about registers or technique. This gives 18 AI programs. Tested on 15/12/2026.
+- **Program constraints:** sorting is bubble sort on an array of 8; matrix multiplication uses 3x3 matrices; string processing uses a 256-character input (same text for every version); recursive Fibonacci is tested with n = 8 (reference valid range 0 to 46); linked-list traversal is heap-allocated, built from user input (length 3, values 1->2->3); checksum is array-based, from user input (array size 8).
 - **Correctness:** every program is run in QtSPIM. It passes if it assembles, runs without an exception and produces the correct result. Failures are recorded with a reason.
 - **Instruction counts:** every passing program is run in MARS to record its total executed instructions and their mix (ALU, Memory, Branch, Jump, Other). MARS counts loads and stores together as Memory, so `lw` is counted separately and `sw` is the Memory count minus `lw`.
 
 ## Delay model
 
-Component delays are taken from Patterson and Hennessy, *Computer Organization and Design*, 5th ed., Figure 4.26. The jump time is our own assumption, because the figure has no jump.
+Component delays are taken from Patterson and Hennessy, *Computer Organization and Design*, 5th ed., Figure 4.26 (page 275). The jump time is our own assumption, because the figure has no jump.
 
 | Instruction type | Time (ps) |
 |---|---|
@@ -36,7 +37,7 @@ The clock period is 800 ps, set by `lw`. From this we compute four measures for 
 
 ## Results
 
-17 of the 18 AI programs passed (94%). The only failure is AI 1 on matrix multiplication, which did not assemble.
+17 of the 18 AI programs passed (94%). The only failure is AI 1 on matrix multiplication, which did not assemble because the matrix elements were declared across multiple lines in the `.data` section, which QtSPIM rejects with a syntax error.
 
 Across the passing programs, the AI versions took about 1.7 times as long as the references on average, and none matched or beat a reference.
 
