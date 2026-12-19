@@ -9,26 +9,18 @@ AI models are usually judged on whether their code works, not on how efficiently
 
 ## Study design
 
-- **Programs (6):** sorting, matrix multiplication, string processing, recursive Fibonacci, linked-list traversal, checksum.
-- **Versions per program (4):** one human-written, optimized **reference** and three AI versions, for 24 programs in total.
-- **AI models:** Gemini (AI 1), Claude (AI 2), ChatGPT (AI 3). Each model got the same prompt template for each program, once, in a fresh chat, with no extra guidance or follow-up (except for standardizing variables such as array length). The template asks for QtSPIM-compatible code and gives no hints about registers or technique. This gives 18 AI programs. Tested on 15/12/2026.
-- **Program constraints:** sorting is bubble sort on an array of 8; matrix multiplication uses 3x3 matrices; string processing uses a 256-character input (same text for every version); recursive Fibonacci is tested with n = 8 (reference valid range 0 to 46); linked-list traversal is heap-allocated, built from user input (length 3, values 1->2->3); checksum is array-based, from user input (array size 8).
+- **Programs:** sorting, matrix multiplication, string processing, recursive Fibonacci, linked-list traversal and checksum.
+- **Versions of each program:** one human-written reference, optimized for instruction count, and one version from each of three AI models.
+- **AI models:** Gemini (AI 1), Claude (AI 2) and ChatGPT (AI 3). Each model got the same prompt template for each program, once, in a fresh chat, with no extra guidance or follow-up (except for standardizing variables such as array length). The template asks for QtSPIM-compatible code and gives no hints about registers or technique. Tested on 15/12/2026.
+- **Program constraints:** sorting is limited to bubble sort; the other programs use fixed small inputs (matrix size, input string, Fibonacci index, list contents and array size) listed in the report's Program Constraints section.
 - **Correctness:** every program is run in QtSPIM. It passes if it assembles, runs without an exception and produces the correct result. Failures are recorded with a reason.
 - **Instruction counts:** every passing program is run in MARS to record its total executed instructions and their mix (ALU, Memory, Branch, Jump, Other). MARS counts loads and stores together as Memory, so `lw` is counted separately and `sw` is the Memory count minus `lw`.
 
 ## Delay model
 
-Component delays are taken from Patterson and Hennessy, *Computer Organization and Design*, 5th ed., Figure 4.26 (page 275). The jump time is our own assumption, because the figure has no jump.
+Component delays are taken from Patterson and Hennessy, *Computer Organization and Design*, 5th ed., Figure 4.26. The jump time is our own assumption, because the figure has no jump.
 
-| Instruction type | Time (ps) |
-|---|---|
-| R-type | 600 |
-| `lw` | 800 |
-| `sw` | 700 |
-| `beq` | 500 |
-| `j` | 200 |
-
-The clock period is 800 ps, set by `lw`. From this we compute four measures for each program:
+Each instruction type (R-type, `lw`, `sw`, `beq`, `j`) needs only the components it uses, and the clock period is set by the slowest instruction, `lw`. The exact delays are in the report. From this we compute four measures for each program:
 
 - **Single-cycle time.** The instruction count multiplied by the clock period.
 - **Ideal time.** The sum, over every instruction type, of the number of instructions of that type multiplied by the time that type needs.
@@ -37,20 +29,11 @@ The clock period is 800 ps, set by `lw`. From this we compute four measures for 
 
 ## Results
 
-17 of the 18 AI programs passed (94%). The only failure is AI 1 on matrix multiplication, which did not assemble because the matrix elements were declared across multiple lines in the `.data` section, which QtSPIM rejects with a syntax error.
+Almost all of the AI programs passed. The only failure is AI 1 on matrix multiplication, which did not assemble because the matrix elements were declared across multiple lines in the `.data` section, which QtSPIM rejects with a syntax error.
 
-Across the passing programs, the AI versions took about 1.7 times as long as the references on average, and none matched or beat a reference.
+Across the passing programs, the AI versions took noticeably longer than the references, and none matched or beat a reference. Linked-list traversal came closest to the reference and checksum was furthest from it.
 
-| Program | Average AI slowdown | Reference time lost | Average AI time lost |
-|---|---|---|---|
-| Sorting | 1.65× | 27.1% | 27.8% |
-| Matrix multiplication | 1.74× | 24.4% | 26.1% |
-| String processing | 1.74× | 24.3% | 30.1% |
-| Recursive Fibonacci | 1.81× | 26.0% | 27.9% |
-| Linked-list traversal | 1.28× | 23.1% | 27.2% |
-| Checksum | 2.05× | 24.1% | 28.3% |
-
-The AI programs also lose more of their time to the single clock, about 28% against about 25% for the references, because their extra instructions are mostly ALU, branch and jump instructions that finish before the clock tick ends.
+The AI programs also lose more of their time to the single clock than the references, because their extra instructions are mostly ALU, branch and jump instructions that finish before the clock tick ends.
 
 The full tables, instruction-mix shares and per-program analysis are in the [report](report/ORG_PROJECT_report.pdf).
 
@@ -58,16 +41,45 @@ The full tables, instruction-mix shares and per-program analysis are in the [rep
 
 ```
 .
-├── <Program>/
-│   ├── reference_code.asm        # human-written, optimized for instruction count
-│   ├── gemini_<program>.asm      # AI 1
-│   ├── claude_<program>.asm      # AI 2
-│   └── chatgpt_<program>.asm     # AI 3
-├── results/                      # spreadsheet with counts, times and charts
-└── report/                       # the paper
+├── README.md
+├── .gitignore
+├── Checksum/
+│   ├── reference_code.asm
+│   ├── gemini_checksum.asm
+│   ├── claude_checksum.asm
+│   └── chatgpt_checksum.asm
+├── Linked_List/
+│   ├── reference_code.asm
+│   ├── gemini_linked_list.asm
+│   ├── claude_linked_list.asm
+│   └── chatgpt_linked_list.asm
+├── Matrix_Multiply/
+│   ├── reference_code.asm
+│   ├── gemini_matrix_multiply.asm
+│   ├── claude_matrix_multiply.asm
+│   └── chatgpt_matrix_multiply.asm
+├── Recursive_Fibonacci/
+│   ├── reference_code.asm
+│   ├── gemini_fibonacci.asm
+│   ├── claude_fibonacci.asm
+│   └── chatgpt_fibonacci.asm
+├── Sorting/
+│   ├── reference_code.asm
+│   ├── gemini_sorting.asm
+│   ├── claude_sorting.asm
+│   └── chatgpt_sorting.asm
+├── String_Processing/
+│   ├── reference_code.asm
+│   ├── gemini_string_processing.asm
+│   ├── claude_string_processing.asm
+│   └── chatgpt_string_processing.asm
+├── results/
+│   └── ORG_PROJECT_template_sheet.xlsx   # counts, times and charts
+└── report/
+    └── ORG_PROJECT_report.pdf            # the paper
 ```
 
-Programs: `Sorting`, `Matrix_Multiply`, `String_Processing`, `Recursive_Fibonacci`, `Linked_List`, `Checksum`.
+In each program folder, `reference_code.asm` is the human-written version and the other three files are the AI versions (Gemini, Claude, ChatGPT).
 
 ## Reproducing the results
 
