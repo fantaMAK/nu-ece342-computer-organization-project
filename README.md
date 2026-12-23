@@ -35,6 +35,8 @@ Across the passing programs, the AI versions took noticeably longer than the ref
 
 The AI programs also lose more of their time to the single clock than the references, because their extra instructions are mostly ALU, branch and jump instructions that finish before the clock tick ends.
 
+The results are covered in detail in our report and sheet, find them in the drive.
+
 ## Repository layout
 
 ```
@@ -80,6 +82,9 @@ In each program folder, `reference_code.asm` is the optimized reference version 
 1. Open a program in **QtSPIM** and check that it assembles and prints the correct output for that program's test input.
 2. Open the same file in **MARS**, run it and record the total instruction count and the per-type counts from the instruction statistics tool.
 3. Compute the single-cycle time, ideal time, time lost and slowdown from those counts as defined above.
+
+## Google drive link
+[Our drive] https://drive.google.com/drive/folders/18o0PlMu6xIIKReXV6MYWMXXUmfHf_106?usp=sharing
 
 ## Team
 
