@@ -2,13 +2,16 @@
 
 Computer Organization project, Fall 2026, Nile University.
 
-## Google drive link (Contains all the code and files, including the report, the spreadsheet, the responsibilities file, and the chat links file)
-Our drive: https://drive.google.com/drive/folders/18o0PlMu6xIIKReXV6MYWMXXUmfHf_106?usp=sharing
 
 AI models are usually judged on whether their code works, not on how efficiently it runs. This project asks two questions about MIPS assembly written by an AI model from **one simple prompt**:
 
 1. Does the program work?
 2. If it does, how efficiently does it run on a single-cycle processor compared with a reference version optimized for instruction count?
+
+
+## Google drive link (Contains all the code and files, including the report, the spreadsheet, the responsibilities file, and the chat links file)
+Our drive: https://drive.google.com/drive/folders/18o0PlMu6xIIKReXV6MYWMXXUmfHf_106?usp=sharing
+
 
 ## Study design
 
