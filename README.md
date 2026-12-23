@@ -2,6 +2,9 @@
 
 Computer Organization project, Fall 2026, Nile University.
 
+## Google drive link (Contains all the code and files, including the report, the spreadsheet, the responsibilities file, and the chat links file)
+Our drive: https://drive.google.com/drive/folders/18o0PlMu6xIIKReXV6MYWMXXUmfHf_106?usp=sharing
+
 AI models are usually judged on whether their code works, not on how efficiently it runs. This project asks two questions about MIPS assembly written by an AI model from **one simple prompt**:
 
 1. Does the program work?
@@ -83,8 +86,6 @@ In each program folder, `reference_code.asm` is the optimized reference version 
 2. Open the same file in **MARS**, run it and record the total instruction count and the per-type counts from the instruction statistics tool.
 3. Compute the single-cycle time, ideal time, time lost and slowdown from those counts as defined above.
 
-## Google drive link
-[Our drive] https://drive.google.com/drive/folders/18o0PlMu6xIIKReXV6MYWMXXUmfHf_106?usp=sharing
 
 ## Team
 
